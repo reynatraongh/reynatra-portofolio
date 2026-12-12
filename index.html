@@ -360,6 +360,18 @@
       }
     }
 
+    @keyframes bgGradientFlowFast {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
     body.light-theme .liquid-glass {
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(235, 235, 235, 0.36) 100%);
     }
@@ -1977,15 +1989,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       text-align: center;
+      width: 100%;
     }
 
     .hero-depth-stage {
       position: relative;
       width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       padding: 12px 0 24px;
       transition: transform 0.72s cubic-bezier(0.22, 1.24, 0.36, 1), filter 0.55s ease, opacity 0.55s ease;
       will-change: transform;
@@ -1994,7 +2011,7 @@
     /* Full-Screen Centered Hero Spotlight Mode (Before Entering Portfolio) */
     body.hero-top-spotlight:not(.reader-mode) {
       overflow: hidden;
-      height: 100vh;
+      height: 100dvh;
     }
 
     body.hero-top-spotlight:not(.reader-mode) header,
@@ -2014,9 +2031,10 @@
     }
 
     body.hero-top-spotlight:not(.reader-mode) .hero-section {
-      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       padding-top: 0;
-      padding-bottom: 24px;
+      padding-bottom: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2024,7 +2042,7 @@
 
     body.hero-top-spotlight:not(.reader-mode) .hero-depth-stage {
       z-index: 35;
-      transform: scale(1.06);
+      transform: scale(1.03);
       animation: heroCenterStageBreath 5.6s ease-in-out infinite;
     }
 
@@ -2173,10 +2191,10 @@
 
     @keyframes heroCenterStageBreath {
       0%, 100% {
-        transform: scale(1.06);
+        transform: translate3d(0, 0, 0) scale(1.03);
       }
       50% {
-        transform: translate3d(0, -8px, 0) scale(1.08);
+        transform: translate3d(0, -6px, 0) scale(1.045);
       }
     }
 
@@ -2238,9 +2256,10 @@
     }
 
     .hero-name-fahri {
-      align-self: flex-start;
-      margin-left: clamp(4px, 5vw, 56px);
-      margin-bottom: -44px;
+      align-self: center;
+      margin-left: 0;
+      margin-bottom: -36px;
+      text-align: center;
       animation: fahriDynamicFloat 5.2s ease-in-out infinite;
     }
 
@@ -2250,12 +2269,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
     }
 
     .hero-name-wrap-fahri {
-      align-self: flex-start;
-      margin-left: clamp(4px, 5vw, 56px);
-      margin-bottom: -44px;
+      align-self: center;
+      margin-left: 0;
+      margin-bottom: -36px;
       z-index: 2;
     }
 
@@ -2266,10 +2286,10 @@
     }
 
     .hero-name-wrap-anda {
-      align-self: flex-end;
-      margin-right: clamp(4px, 5vw, 56px);
-      margin-top: -44px;
-      margin-bottom: 12px;
+      align-self: center;
+      margin-right: 0;
+      margin-top: -36px;
+      margin-bottom: 8px;
       z-index: 2;
     }
 
@@ -2433,10 +2453,11 @@
     }
 
     .hero-name-anda {
-      align-self: flex-end;
-      margin-right: clamp(4px, 5vw, 56px);
-      margin-top: -44px;
-      margin-bottom: 12px;
+      align-self: center;
+      margin-right: 0;
+      margin-top: -36px;
+      margin-bottom: 8px;
+      text-align: center;
       animation: andaDynamicFloat 5.2s ease-in-out infinite;
     }
 
@@ -2632,6 +2653,21 @@
       }
     }
 
+    @keyframes heroAmbientShimmer {
+      0% {
+        background-position: -150% 0%;
+        opacity: 0.4;
+      }
+      50% {
+        background-position: 150% 0%;
+        opacity: 0.92;
+      }
+      100% {
+        background-position: -150% 0%;
+        opacity: 0.4;
+      }
+    }
+
     .hero-subtitle {
       position: relative;
       z-index: 1;
@@ -2645,14 +2681,17 @@
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 240px;
-      padding: 14px;
+      max-width: clamp(176px, 28vw, 232px);
+      padding: 12px;
       margin-top: 0px;
       margin-bottom: 0px;
+      margin-left: auto;
+      margin-right: auto;
       border-radius: 9999px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       animation: profileCircleFloat 5s ease-in-out infinite;
     }
@@ -3120,15 +3159,17 @@
       }
       body {
         background-attachment: scroll;
-        animation-duration: 26s;
+        animation: bgGradientFlowFast 20s ease-in-out infinite;
       }
       .liquid-glass {
-        backdrop-filter: blur(10px) saturate(120%);
-        -webkit-backdrop-filter: blur(10px) saturate(120%);
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
+        transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
       }
       .nav-glass {
-        backdrop-filter: blur(6px) saturate(120%);
-        -webkit-backdrop-filter: blur(6px) saturate(120%);
+        backdrop-filter: blur(10px) saturate(140%);
+        -webkit-backdrop-filter: blur(10px) saturate(140%);
+        transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
       }
       .edge-blur-top,
       .edge-blur-bottom {
@@ -3137,8 +3178,8 @@
         -webkit-backdrop-filter: blur(8px);
       }
       .bg-float-icon {
-        filter: blur(10px);
-        transition: opacity 0.4s ease, background 0.4s ease, top 0.65s cubic-bezier(0.22, 1, 0.36, 1), left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: blur(12px);
+        transition: opacity 0.42s ease, background 0.4s ease, top 0.65s cubic-bezier(0.22, 1, 0.36, 1), left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .bg-float-icon:nth-child(n+5) {
         display: none;
@@ -3153,7 +3194,29 @@
       }
       .hero-name-fahri,
       .hero-name-anda {
-        animation-duration: 7s;
+        animation-duration: 6.2s;
+      }
+      .hero-name-fahri::after,
+      .hero-name-anda::after {
+        animation: heroAmbientShimmer 4.2s ease-in-out infinite;
+      }
+      .profile-card {
+        animation: profileCircleFloat 5.2s ease-in-out infinite;
+      }
+      .profile-card::before {
+        animation: fluidEdgeMorphA 7.5s ease-in-out infinite;
+      }
+      .avatar-frame {
+        animation: avatarFluidContour 6.8s ease-in-out infinite;
+      }
+      .orbit-skill-badge {
+        animation:
+          skillPopUpCycle var(--pop-dur, 6.4s) cubic-bezier(0.22, 1.35, 0.36, 1) infinite,
+          skillFluidBlob var(--fluid-dur, 5.4s) ease-in-out infinite;
+        animation-delay: var(--pop-delay, 0s), var(--fluid-delay, 0s);
+      }
+      .orbit-skill-badge i {
+        animation: skillIconLiquidWave 3.4s ease-in-out infinite;
       }
       .hero-section {
         padding-top: 44px;
@@ -3163,16 +3226,16 @@
         padding: 50px 0;
       }
       .hero-name-fahri {
-        margin-bottom: -26px;
+        margin-bottom: -24px;
       }
       .hero-name-anda {
-        margin-top: -26px;
+        margin-top: -24px;
       }
       .hero-name-wrap-fahri {
-        margin-bottom: -26px;
+        margin-bottom: -24px;
       }
       .hero-name-wrap-anda {
-        margin-top: -26px;
+        margin-top: -24px;
       }
       .hero-name-wrap-fahri .hero-name-fahri,
       .hero-name-wrap-anda .hero-name-anda {
@@ -3180,17 +3243,21 @@
         margin-bottom: 0;
       }
       body.hero-top-spotlight:not(.reader-mode) .hero-depth-stage {
-        transform: scale(1.03);
-        animation: none;
-        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: scale(1);
+        padding: 8px 0 12px;
+        animation: heroCenterStageBreath 5.8s ease-in-out infinite;
+        transition: transform 0.38s cubic-bezier(0.22, 1.24, 0.36, 1), filter 0.45s ease, opacity 0.45s ease;
       }
       body:not(.hero-top-spotlight) .hero-depth-stage {
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       }
       body.hero-top-spotlight:not(.reader-mode) .hero-name-fahri,
       body.hero-top-spotlight:not(.reader-mode) .hero-name-anda {
-        animation: none !important;
-        filter: none !important;
+        filter: drop-shadow(0 6px 14px rgba(255, 255, 255, 0.14));
+      }
+      body.light-theme.hero-top-spotlight:not(.reader-mode) .hero-name-fahri,
+      body.light-theme.hero-top-spotlight:not(.reader-mode) .hero-name-anda {
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
       }
       .hero-intro-box,
       .about-card,
@@ -3202,7 +3269,7 @@
         border-radius: 24px;
       }
       .profile-card {
-        max-width: 200px;
+        max-width: clamp(152px, 44vw, 192px);
         margin: 0 auto;
       }
       .profile-skill-orbit {
@@ -3828,6 +3895,7 @@
     let lastScrollUpdate = 0;
     let hasEnteredPortfolio = false;
     let isExitingHero = false;
+    let isReturningToHero = false;
 
     // Start in full-screen centered Hero Spotlight mode
     document.body.classList.add('hero-top-spotlight');
@@ -3835,6 +3903,7 @@
     function enterPortfolioMode() {
       if (hasEnteredPortfolio || isExitingHero) return;
       isExitingHero = true;
+      isReturningToHero = false;
       playSubtleTone(580);
       document.body.classList.add('hero-exiting');
 
@@ -3843,7 +3912,12 @@
         isExitingHero = false;
         document.body.classList.remove('hero-top-spotlight', 'hero-exiting');
         document.body.classList.add('portfolio-zoom-entering');
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) {
+          aboutSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
         updateCenterFocusBlur();
         window.dispatchEvent(new Event('portfolio-entered'));
 
@@ -3853,16 +3927,39 @@
       }, 680);
     }
 
+    function returnToHeroSpotlightMode() {
+      if (!hasEnteredPortfolio || isReturningToHero || isExitingHero) return;
+      isReturningToHero = true;
+      hasEnteredPortfolio = false;
+      playSubtleTone(460);
+      document.body.classList.remove('portfolio-zoom-entering');
+      document.body.classList.add('hero-top-spotlight', 'portfolio-zoom-entering');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateCenterFocusBlur();
+
+      setTimeout(() => {
+        document.body.classList.remove('portfolio-zoom-entering');
+        isReturningToHero = false;
+      }, 950);
+    }
+
     if (enterPortfolioBtn) {
       enterPortfolioBtn.addEventListener('click', enterPortfolioMode);
     }
 
     function updateHeroTopSpotlight() {
-      if (document.body.classList.contains('reader-mode') || hasEnteredPortfolio) {
+      if (document.body.classList.contains('reader-mode')) {
         document.body.classList.remove('hero-top-spotlight');
         return;
       }
-      document.body.classList.add('hero-top-spotlight');
+      const currentScrollTop = window.scrollY || window.pageYOffset || 0;
+      if (hasEnteredPortfolio && currentScrollTop <= 2 && !isExitingHero) {
+        returnToHeroSpotlightMode();
+        return;
+      }
+      if (!hasEnteredPortfolio) {
+        document.body.classList.add('hero-top-spotlight');
+      }
     }
 
     const revealElements = Array.from(document.querySelectorAll('.reveal'));
