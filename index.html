@@ -61,7 +61,7 @@
     body.reader-mode .context-bg-icons,
     body.reader-mode .ig-btn,
     body.reader-mode .nav-skill-dropdown-wrap,
-    body.reader-mode #themeToggle {
+    body.reader-mode #moreToggle {
       display: none !important;
     }
 
@@ -70,26 +70,33 @@
       background: transparent;
     }
 
-    body.reader-mode #readerToggle {
-      width: auto;
-      padding: 0 14px;
-      border-radius: 999px;
-      background: transparent !important;
-      color: var(--text-primary) !important;
+    body.reader-mode .nav-glass .nav-liquid-slider {
+      display: none !important;
+    }
+
+    body.reader-mode .nav-glass {
+      padding: 8px 18px;
+      background: rgba(12, 12, 16, 0.78);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    body.reader-mode #moreExitBtn {
+      display: inline-flex !important;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: var(--pill-bg) !important;
+      color: var(--pill-text) !important;
       border: none;
-      box-shadow: none !important;
-    }
-
-    body.reader-mode #readerToggle i {
-      display: none;
-    }
-
-    body.reader-mode #readerToggle::after {
-      content: 'Keluar Mode Baca';
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
       font-family: 'Nunito', sans-serif;
       font-size: 0.82rem;
       font-weight: 800;
       letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+
+    #moreExitBtn {
+      display: none;
     }
 
     body.reader-mode .container {
@@ -146,10 +153,10 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
     }
 
-    body.reader-mode.light-theme #readerToggle {
-      background: transparent !important;
-      color: #050505 !important;
-      box-shadow: none !important;
+    body.reader-mode.light-theme #moreExitBtn {
+      background: #050505 !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
     }
 
     /* =========================================================================
@@ -571,9 +578,9 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 999px;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
       overflow: visible;
       background:
         linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
@@ -599,11 +606,11 @@
     /* Sliding Liquid Glass Pill Indicator */
     .nav-glass .nav-liquid-slider {
       position: absolute;
-      top: 5px;
-      bottom: 5px;
+      top: 6px;
+      bottom: 6px;
       left: 0;
       width: 0;
-      border-radius: 999px;
+      border-radius: 9999px;
       background:
         radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.08) 72%),
         linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05));
@@ -643,8 +650,8 @@
     }
 
     .nav-glass .nav-liquid-slider.squishing {
-      border-radius: 44% 56% 46% 54% / 54% 46% 54% 46%;
-      transform: translate3d(var(--slider-x, 0px), 0, 0) scaleX(1.07) scaleY(0.94);
+      border-radius: 9999px;
+      transform: translate3d(var(--slider-x, 0px), 0, 0) scaleX(1.06) scaleY(0.95);
     }
 
     body.light-theme .nav-glass .nav-liquid-slider {
@@ -680,19 +687,33 @@
       z-index: 1;
     }
 
+    .nav-item-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+      max-width: 86px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     /* Capability Dropdown in Navigation Bar */
-    .nav-skill-dropdown-wrap {
+    .nav-skill-dropdown-wrap,
+    .nav-more-dropdown-wrap {
       position: relative;
       z-index: 5;
     }
 
     .nav-skill-trigger {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      height: 38px;
-      padding: 0 13px;
-      border-radius: 999px;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      padding: 6px 12px;
+      border-radius: 20px;
       border: none;
       background: transparent;
       color: var(--text-primary);
@@ -704,90 +725,93 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
     }
 
+    .nav-skill-trigger-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.96rem;
+    }
+
     .nav-skill-trigger:hover {
       transform: translateY(-1px) scale(1.03);
     }
 
     .nav-skill-trigger .fa-chevron-down {
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       opacity: 0.75;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .nav-skill-dropdown-wrap.open .nav-skill-trigger .fa-chevron-down {
+    .nav-skill-dropdown-wrap.open .nav-skill-trigger .fa-chevron-down,
+    .nav-more-dropdown-wrap.open .nav-skill-trigger .fa-chevron-down {
       transform: rotate(180deg);
     }
 
-    .nav-skill-menu {
+    .nav-skill-menu,
+    .nav-more-menu {
       position: absolute;
-      bottom: calc(100% + 10px);
+      bottom: calc(100% + 12px);
       top: auto;
       left: 50%;
-      transform: translateX(-50%) translateY(6px) scale(0.97);
-      width: min(320px, calc(100vw - 32px));
-      padding: 8px;
-      border-radius: 26px 22px 28px 24px / 24px 28px 22px 26px;
-      background:
-        radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.24), transparent 58%),
-        radial-gradient(circle at 82% 86%, rgba(210, 210, 210, 0.14), transparent 62%),
-        linear-gradient(155deg, rgba(24, 24, 28, 0.78) 0%, rgba(10, 10, 13, 0.88) 100%);
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top-color: rgba(255, 255, 255, 0.62);
-      box-shadow:
-        0 26px 64px -10px rgba(0, 0, 0, 0.82),
-        0 0 0 1px rgba(255, 255, 255, 0.06),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
-        inset 0 -8px 20px rgba(255, 255, 255, 0.04);
+      transform: translateX(-50%);
+      width: min(325px, calc(100vw - 32px));
+      padding: 4px;
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+      box-shadow: none;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      overflow: hidden;
+      overflow: visible;
       z-index: 90;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1), visibility 0.22s ease, border-radius 0.45s ease;
+      gap: 8px;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
-    /* Flowing liquid sheen layer inside dropdown menu */
-    .nav-skill-menu::after {
-      content: "";
-      position: absolute;
-      inset: -45%;
-      background: conic-gradient(
-        from 20deg,
-        transparent 0deg,
-        rgba(255, 255, 255, 0.18) 70deg,
-        transparent 150deg,
-        rgba(220, 220, 220, 0.12) 250deg,
-        transparent 360deg
-      );
-      animation: dropdownFluidSheen 8.5s linear infinite;
-      pointer-events: none;
-      z-index: 0;
+    .nav-more-menu {
+      width: min(230px, calc(100vw - 32px));
+      left: auto;
+      right: -8px;
+      transform: none;
+    }
+
+    .nav-skill-menu::after,
+    .nav-more-menu::after {
+      display: none;
     }
 
     /* Invisible bridge so moving mouse from trigger to menu never drops hover */
-    .nav-skill-menu::before {
+    .nav-skill-menu::before,
+    .nav-more-menu::before {
       content: "";
       position: absolute;
-      bottom: -12px;
+      bottom: -14px;
       top: auto;
       left: 0;
       right: 0;
-      height: 12px;
+      height: 14px;
     }
 
     .nav-skill-dropdown-wrap.open .nav-skill-menu {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      backdrop-filter: blur(34px) saturate(200%);
-      -webkit-backdrop-filter: blur(34px) saturate(200%);
-      transform: translateX(-50%) translateY(0) scale(1);
-      animation: dropdownFluidMorph 6.2s ease-in-out infinite;
+      transform: translateX(-50%);
+      animation: none;
+    }
+
+    .nav-more-dropdown-wrap.open .nav-more-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      animation: none;
     }
 
     /* Soft backdrop blur on page content when dropdown menu is open */
@@ -797,178 +821,192 @@
       transition: filter 0.28s ease;
     }
 
-    @keyframes dropdownFluidMorph {
-      0%, 100% {
-        border-radius: 26px 22px 28px 24px / 24px 28px 22px 26px;
-      }
-      50% {
-        border-radius: 22px 28px 24px 26px / 28px 22px 26px 24px;
-      }
+    body.light-theme .nav-skill-menu,
+    body.light-theme .nav-more-menu {
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
-    @keyframes dropdownFluidSheen {
-      0% {
-        transform: rotate(0deg) scale(1);
-      }
-      50% {
-        transform: rotate(180deg) scale(1.06);
-      }
-      100% {
-        transform: rotate(360deg) scale(1);
-      }
-    }
-
-    body.light-theme .nav-skill-menu {
-      background:
-        radial-gradient(circle at 22% 14%, rgba(255, 255, 255, 0.96), transparent 60%),
-        radial-gradient(circle at 82% 86%, rgba(190, 190, 190, 0.36), transparent 65%),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 226, 226, 0.78) 100%);
-      border-color: rgba(0, 0, 0, 0.22);
-      border-top-color: rgba(255, 255, 255, 1);
-      box-shadow:
-        0 26px 58px -12px rgba(0, 0, 0, 0.26),
-        0 0 0 1px rgba(0, 0, 0, 0.08),
-        inset 0 1.5px 2.5px rgba(255, 255, 255, 1);
-    }
-
-    body.light-theme .nav-skill-menu::after {
-      background: conic-gradient(
-        from 20deg,
-        transparent 0deg,
-        rgba(255, 255, 255, 0.55) 75deg,
-        transparent 160deg,
-        rgba(0, 0, 0, 0.06) 260deg,
-        transparent 360deg
-      );
-    }
-
-    .nav-skill-option {
+    /* Individual Liquid Glass Capsule per Menu Item with Dynamic In/Out Motion */
+    .nav-skill-option,
+    .nav-more-option {
       position: relative;
       z-index: 1;
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 15px;
-      border: 1px solid transparent;
-      background: transparent;
+      gap: 11px;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-top-color: rgba(255, 255, 255, 0.65);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06) 62%),
+        linear-gradient(145deg, rgba(28, 28, 34, 0.72) 0%, rgba(12, 12, 16, 0.82) 100%);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      box-shadow:
+        0 14px 32px -8px rgba(0, 0, 0, 0.75),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 12px rgba(255, 255, 255, 0.05);
       color: var(--text-primary);
       font-family: 'Nunito', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       text-align: left;
       cursor: pointer;
-      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1.25, 0.36, 1);
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.84) rotate(-1.5deg);
+      filter: blur(6px);
+      transition:
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.44s cubic-bezier(0.22, 1.38, 0.36, 1),
+        filter 0.32s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        border-radius 0.4s ease;
+      transition-delay: calc((5 - var(--item-idx, 0)) * 28ms);
     }
 
-    .nav-skill-option i {
-      width: 24px;
-      height: 24px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      background: rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
-    }
-
-    body.light-theme .nav-skill-option i {
-      background: rgba(255, 255, 255, 0.75);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
-    }
-
-    .nav-skill-option:hover {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
-      border-color: rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      transform: translateX(3px);
-    }
-
-    body.light-theme .nav-skill-option:hover {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(215, 215, 215, 0.55));
-      border-color: rgba(0, 0, 0, 0.14);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08), inset 0 1px 1.5px rgba(255, 255, 255, 1);
-    }
-
-    /* Invisible bridge so moving mouse from trigger to menu never drops hover */
-    .nav-skill-menu::before {
+    /* Specular liquid highlight inside each menu capsule */
+    .nav-skill-option::before,
+    .nav-more-option::before {
       content: "";
       position: absolute;
-      bottom: -12px;
-      top: auto;
-      left: 0;
-      right: 0;
-      height: 12px;
+      top: 1px;
+      left: 14%;
+      right: 18%;
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.88), transparent);
+      pointer-events: none;
     }
 
-    .nav-skill-dropdown-wrap.open .nav-skill-menu {
+    .nav-skill-option::after,
+    .nav-more-option::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.16) 80deg,
+        transparent 170deg,
+        rgba(220, 220, 220, 0.1) 260deg,
+        transparent 360deg
+      );
+      animation: dropdownFluidSheen 7.5s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nav-skill-option > *,
+    .nav-more-option > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Staggered Dynamic Motion IN (bottom-up wave from nav bar) */
+    .nav-skill-dropdown-wrap.open .nav-skill-option,
+    .nav-more-dropdown-wrap.open .nav-more-option {
       opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      filter: blur(0px);
+      transition-delay: calc((5 - var(--item-idx, 0)) * 42ms);
     }
 
-    body.light-theme .nav-skill-menu {
-      background: rgba(255, 255, 255, 0.96);
+    /* Staggered Dynamic Motion OUT (top-down collapse back into nav bar) */
+    .nav-skill-dropdown-wrap:not(.open) .nav-skill-option,
+    .nav-more-dropdown-wrap:not(.open) .nav-more-option {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.84) rotate(1.5deg);
+      filter: blur(6px);
+      transition-duration: 0.26s;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-delay: calc(var(--item-idx, 0) * 26ms);
+    }
+
+    body.light-theme .nav-skill-option,
+    body.light-theme .nav-more-option {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.96), rgba(242, 242, 242, 0.68) 64%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 224, 224, 0.76) 100%);
       border-color: rgba(0, 0, 0, 0.2);
       border-top-color: rgba(255, 255, 255, 1);
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22), inset 0 1.5px 2px rgba(255, 255, 255, 1);
+      box-shadow:
+        0 14px 30px -8px rgba(0, 0, 0, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        inset 0 1.5px 2.5px rgba(255, 255, 255, 1);
+      color: #050505;
     }
 
-    .nav-skill-option {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      border: none;
-      background: transparent;
-      color: var(--text-primary);
-      font-family: 'Nunito', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .nav-skill-option i {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
+    .nav-skill-option i,
+    .nav-more-option i {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
-      background: rgba(255, 255, 255, 0.1);
-      flex-shrink: 0;
-    }
-
-    body.light-theme .nav-skill-option i {
-      background: rgba(0, 0, 0, 0.07);
-    }
-
-    .nav-skill-option:hover {
+      font-size: 0.82rem;
       background: rgba(255, 255, 255, 0.14);
-      transform: translateX(2px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1), background 0.25s ease;
     }
 
-    body.light-theme .nav-skill-option:hover {
-      background: rgba(0, 0, 0, 0.08);
+    body.light-theme .nav-skill-option i,
+    body.light-theme .nav-more-option i {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(0, 0, 0, 0.12);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+    }
+
+    .nav-skill-dropdown-wrap.open .nav-skill-option:hover,
+    .nav-more-dropdown-wrap.open .nav-more-option:hover {
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.12) 66%),
+        linear-gradient(145deg, rgba(44, 44, 52, 0.84) 0%, rgba(20, 20, 26, 0.9) 100%);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow:
+        0 18px 36px -6px rgba(0, 0, 0, 0.85),
+        inset 0 1.5px 2.5px rgba(255, 255, 255, 0.65);
+      transform: translate3d(4px, -2px, 0) scale(1.025);
+      transition-delay: 0ms;
+    }
+
+    .nav-skill-dropdown-wrap.open .nav-skill-option:hover i,
+    .nav-more-dropdown-wrap.open .nav-more-option:hover i {
+      transform: scale(1.12) rotate(-6deg);
+    }
+
+    body.light-theme .nav-skill-dropdown-wrap.open .nav-skill-option:hover,
+    body.light-theme .nav-more-dropdown-wrap.open .nav-more-option:hover {
+      background:
+        radial-gradient(circle at 26% 20%, rgba(255, 255, 255, 1), rgba(235, 235, 235, 0.85) 68%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(215, 215, 215, 0.88) 100%);
+      border-color: rgba(0, 0, 0, 0.32);
+      box-shadow:
+        0 16px 32px -8px rgba(0, 0, 0, 0.28),
+        inset 0 1.5px 2.5px rgba(255, 255, 255, 1);
     }
 
     .nav-skill-option.active {
-      background: var(--pill-bg);
-      color: var(--pill-text);
-      font-weight: 800;
+      background: var(--pill-bg) !important;
+      color: var(--pill-text) !important;
+      border-color: var(--pill-bg) !important;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+      font-weight: 900;
     }
 
     .nav-skill-option.active i {
-      background: transparent;
+      background: rgba(128, 128, 128, 0.18);
+      border-color: transparent;
       color: var(--pill-text);
     }
 
@@ -984,10 +1022,13 @@
 
     .ig-btn {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      padding: 6px 12px;
+      border-radius: 20px;
       background: transparent;
       color: var(--text-primary);
       text-decoration: none;
@@ -997,28 +1038,31 @@
       transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
     }
 
+    .ig-btn i {
+      font-size: 0.98rem;
+    }
+
     .ig-btn:hover {
       background: transparent;
       transform: scale(1.04);
       box-shadow: none;
     }
 
-    .ig-btn:hover {
-      transform: scale(1.04);
-    }
-
     .icon-pill-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 6px 10px;
+      border-radius: 20px;
       border: none;
       background: transparent;
       color: var(--text-primary);
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 3px;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       transition: background 0.25s ease, transform 0.25s ease;
     }
 
@@ -1172,6 +1216,40 @@
       flex-direction: column;
       align-items: center;
       padding: 12px 0 24px;
+      transition: transform 0.72s cubic-bezier(0.22, 1.24, 0.36, 1), filter 0.55s ease, opacity 0.55s ease;
+      will-change: transform;
+    }
+
+    /* Center-of-screen dynamic spotlight when user is at the top of the page */
+    body.hero-top-spotlight:not(.reader-mode) .hero-depth-stage {
+      z-index: 35;
+      transform: translate3d(0, var(--hero-center-offset, 14vh), 0) scale(1.06);
+      animation: heroCenterStageBreath 5.6s ease-in-out infinite;
+    }
+
+    body.hero-top-spotlight:not(.reader-mode) .hero-intro-box,
+    body.hero-top-spotlight:not(.reader-mode) section:not(#hero),
+    body.hero-top-spotlight:not(.reader-mode) footer {
+      filter: blur(11px);
+      opacity: 0.38;
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      pointer-events: none;
+      transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body:not(.hero-top-spotlight) .hero-intro-box,
+    body:not(.hero-top-spotlight) section:not(#hero),
+    body:not(.hero-top-spotlight) footer {
+      transition: filter 0.5s ease, opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes heroCenterStageBreath {
+      0%, 100% {
+        transform: translate3d(0, var(--hero-center-offset, 14vh), 0) scale(1.06);
+      }
+      50% {
+        transform: translate3d(0, calc(var(--hero-center-offset, 14vh) - 8px), 0) scale(1.08);
+      }
     }
 
     .section-tag {
@@ -1236,6 +1314,156 @@
       margin-left: clamp(4px, 5vw, 56px);
       margin-bottom: -44px;
       animation: fahriDynamicFloat 5.2s ease-in-out infinite;
+    }
+
+    /* Dynamic Liquid Ribbon Coiling Around FAHRI & ANDA */
+    .hero-name-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-name-wrap-fahri {
+      align-self: flex-start;
+      margin-left: clamp(4px, 5vw, 56px);
+      margin-bottom: -44px;
+      z-index: 2;
+    }
+
+    .hero-name-wrap-fahri .hero-name-fahri {
+      align-self: auto;
+      margin-left: 0;
+      margin-bottom: 0;
+    }
+
+    .hero-name-wrap-anda {
+      align-self: flex-end;
+      margin-right: clamp(4px, 5vw, 56px);
+      margin-top: -44px;
+      margin-bottom: 12px;
+      z-index: 2;
+    }
+
+    .hero-name-wrap-anda .hero-name-anda {
+      align-self: auto;
+      margin-right: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .liquid-coil-svg {
+      position: absolute;
+      inset: -14% -6%;
+      width: 112%;
+      height: 128%;
+      pointer-events: none;
+      overflow: visible;
+      -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 50%, #000 42%, transparent 94%);
+      mask-image: radial-gradient(ellipse 76% 68% at 50% 50%, #000 42%, transparent 94%);
+    }
+
+    .liquid-coil-back {
+      z-index: 0;
+      filter: blur(5px);
+      opacity: 0.62;
+    }
+
+    .liquid-coil-front {
+      z-index: 3;
+      mix-blend-mode: overlay;
+      filter: blur(0.6px);
+      opacity: 0.96;
+    }
+
+    body.light-theme .liquid-coil-front {
+      mix-blend-mode: multiply;
+      opacity: 0.72;
+    }
+
+    body.light-theme .liquid-coil-back {
+      opacity: 0.45;
+    }
+
+    .liquid-strand {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      will-change: stroke-dashoffset, transform;
+    }
+
+    .liquid-strand-core {
+      stroke-dasharray: 220 95 110 85;
+      animation: liquidCoilFlow 5.4s linear infinite, liquidCoilWave 4.4s ease-in-out infinite;
+    }
+
+    .liquid-strand-glow {
+      stroke-dasharray: 180 120 95 110;
+      animation: liquidCoilFlowReverse 6.8s linear infinite, liquidCoilWave 5.2s ease-in-out infinite reverse;
+    }
+
+    .liquid-coil-back {
+      z-index: 0;
+      filter: blur(1.2px);
+      opacity: 0.78;
+    }
+
+    .liquid-coil-front {
+      z-index: 3;
+      mix-blend-mode: screen;
+      opacity: 0.92;
+    }
+
+    body.light-theme .liquid-coil-front {
+      mix-blend-mode: normal;
+      opacity: 0.85;
+    }
+
+    .liquid-strand {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      will-change: stroke-dashoffset, transform;
+    }
+
+    .liquid-strand-core {
+      stroke-dasharray: 190 120 85 110;
+      animation: liquidCoilFlow 5.8s linear infinite, liquidCoilWave 4.4s ease-in-out infinite;
+    }
+
+    .liquid-strand-glow {
+      stroke-dasharray: 140 160 70 135;
+      animation: liquidCoilFlowReverse 7.2s linear infinite, liquidCoilWave 5.2s ease-in-out infinite reverse;
+    }
+
+    @keyframes liquidCoilFlow {
+      0% {
+        stroke-dashoffset: 0;
+      }
+      100% {
+        stroke-dashoffset: -505;
+      }
+    }
+
+    @keyframes liquidCoilFlowReverse {
+      0% {
+        stroke-dashoffset: 0;
+      }
+      100% {
+        stroke-dashoffset: 505;
+      }
+    }
+
+    @keyframes liquidCoilWave {
+      0%, 100% {
+        transform: scaleY(1) skewX(0deg);
+      }
+      35% {
+        transform: scaleY(1.08) skewX(-3deg);
+      }
+      70% {
+        transform: scaleY(0.93) skewX(3deg);
+      }
     }
 
     .hero-name-fahri::before {
@@ -1990,7 +2218,8 @@
       .bg-float-icon::before,
       .profile-card::after,
       .orbit-skill-badge::before,
-      .nav-skill-menu::after {
+      .nav-skill-menu::after,
+      .nav-more-menu::after {
         animation: none;
         display: none;
       }
@@ -2010,6 +2239,25 @@
       }
       .hero-name-anda {
         margin-top: -26px;
+      }
+      .hero-name-wrap-fahri {
+        margin-bottom: -26px;
+      }
+      .hero-name-wrap-anda {
+        margin-top: -26px;
+      }
+      .hero-name-wrap-fahri .hero-name-fahri,
+      .hero-name-wrap-anda .hero-name-anda {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      body.hero-top-spotlight:not(.reader-mode) .hero-depth-stage {
+        transform: translate3d(0, var(--hero-center-offset, 16vh), 0) scale(1.04);
+      }
+      body.hero-top-spotlight:not(.reader-mode) .hero-intro-box,
+      body.hero-top-spotlight:not(.reader-mode) section:not(#hero),
+      body.hero-top-spotlight:not(.reader-mode) footer {
+        filter: blur(7px);
       }
       .hero-intro-box,
       .about-card,
@@ -2032,13 +2280,19 @@
         height: 32px;
         font-size: 0.78rem;
       }
-      .nav-skill-trigger span.skill-trigger-label {
-        display: none;
+      .nav-glass {
+        gap: 3px;
+        padding: 6px 8px;
       }
-      .nav-skill-trigger {
-        width: 38px;
-        padding: 0;
-        justify-content: center;
+      .ig-btn,
+      .nav-skill-trigger,
+      .icon-pill-btn {
+        min-height: 44px;
+        padding: 5px 8px;
+      }
+      .nav-item-label {
+        font-size: 0.58rem;
+        max-width: 68px;
       }
       .dev-list li {
         padding: 14px 18px;
@@ -2056,9 +2310,12 @@
       .profile-card::before,
       .profile-card::after,
       .avatar-frame,
+      .liquid-strand-core,
+      .liquid-strand-glow,
       .orbit-skill-badge,
       .orbit-skill-badge::before,
       .orbit-skill-badge i,
+      .hero-depth-stage,
       .bg-float-icon,
       .bg-float-icon::before {
         animation: none !important;
@@ -2109,47 +2366,63 @@
     <nav class="liquid-glass nav-glass">
       <a href="https://www.instagram.com/fahriandaonig?bqrl=ZTJieTB1MnUzb2ky&utm_source=qr" id="igProfileLink" class="ig-btn" title="Instagram">
         <i class="fa-brands fa-instagram"></i>
-        <span>Instagram</span>
+        <span class="nav-item-label">Instagram</span>
       </a>
       <div class="nav-skill-dropdown-wrap" id="navSkillDropdown">
         <button type="button" class="nav-skill-trigger" id="navSkillTrigger" aria-expanded="false" aria-haspopup="listbox" title="Pilih Kemampuan Fahrianda">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span class="skill-trigger-label" id="navSkillLabel">Kemampuan</span>
-          <i class="fa-solid fa-chevron-down"></i>
+          <span class="nav-skill-trigger-top">
+            <i class="fa-solid fa-award"></i>
+            <i class="fa-solid fa-chevron-down"></i>
+          </span>
+          <span class="skill-trigger-label nav-item-label" id="navSkillLabel">Kemampuan</span>
         </button>
         <div class="nav-skill-menu" id="navSkillMenu" role="listbox" aria-label="Daftar Kemampuan">
-          <button type="button" class="nav-skill-option" data-skill-index="0">
+          <button type="button" class="nav-skill-option" data-skill-index="0" style="--item-idx: 0;">
             <i class="fa-solid fa-lightbulb"></i>
             <span>Creative Thinking</span>
           </button>
-          <button type="button" class="nav-skill-option" data-skill-index="1">
+          <button type="button" class="nav-skill-option" data-skill-index="1" style="--item-idx: 1;">
             <i class="fa-solid fa-puzzle-piece"></i>
             <span>Problem Solving</span>
           </button>
-          <button type="button" class="nav-skill-option" data-skill-index="2">
+          <button type="button" class="nav-skill-option" data-skill-index="2" style="--item-idx: 2;">
             <i class="fa-solid fa-users"></i>
             <span>Community Management</span>
           </button>
-          <button type="button" class="nav-skill-option" data-skill-index="3">
+          <button type="button" class="nav-skill-option" data-skill-index="3" style="--item-idx: 3;">
             <i class="fa-solid fa-code"></i>
             <span>Digital Project Development</span>
           </button>
-          <button type="button" class="nav-skill-option" data-skill-index="4">
+          <button type="button" class="nav-skill-option" data-skill-index="4" style="--item-idx: 4;">
             <i class="fa-solid fa-layer-group"></i>
             <span>Visual &amp; Communication Awareness</span>
           </button>
-          <button type="button" class="nav-skill-option" data-skill-index="5">
+          <button type="button" class="nav-skill-option" data-skill-index="5" style="--item-idx: 5;">
             <i class="fa-solid fa-chart-line"></i>
             <span>Continuous Improvement</span>
           </button>
         </div>
       </div>
-      <button class="icon-pill-btn" id="readerToggle" title="Mode Membaca" aria-label="Mode Membaca">
-        <i class="fa-solid fa-book-open"></i>
-      </button>
-      <button class="icon-pill-btn" id="themeToggle" title="Ganti Hitam / Putih" aria-label="Toggle Theme">
-        <i class="fa-solid fa-circle-half-stroke"></i>
-      </button>
+      <div class="nav-more-dropdown-wrap" id="navMoreDropdown">
+        <button type="button" class="nav-skill-trigger" id="moreToggle" aria-expanded="false" aria-haspopup="menu" title="Pengaturan Lainnya" aria-label="More">
+          <span class="nav-skill-trigger-top">
+            <i class="fa-solid fa-sliders"></i>
+            <i class="fa-solid fa-chevron-down"></i>
+          </span>
+          <span class="nav-item-label">More</span>
+        </button>
+        <div class="nav-more-menu" id="navMoreMenu" role="menu" aria-label="Pengaturan Tema dan Mode Baca">
+          <button type="button" class="nav-more-option" id="themeToggle" role="menuitem" style="--item-idx: 0;">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            <span id="themeOptionLabel">Ganti Hitam / Putih</span>
+          </button>
+          <button type="button" class="nav-more-option" id="readerToggle" role="menuitem" style="--item-idx: 1;">
+            <i class="fa-solid fa-book-open"></i>
+            <span id="readerOptionLabel">Mode Baca</span>
+          </button>
+        </div>
+      </div>
+      <button type="button" id="moreExitBtn" title="Keluar Mode Baca">Keluar Mode Baca</button>
     </nav>
   </header>
 
@@ -2158,7 +2431,34 @@
     <div class="container">
       <div class="hero-wrapper">
         <div class="hero-depth-stage reveal">
-          <h1 class="hero-name-part hero-name-fahri">FAHRI</h1>
+          <div class="hero-name-wrap hero-name-wrap-fahri">
+            <svg class="liquid-coil-svg liquid-coil-back" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="liquidGradFahriBack" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="32%" stop-color="rgba(195,195,195,0.65)" />
+                  <stop offset="66%" stop-color="rgba(255,255,255,0.9)" />
+                  <stop offset="100%" stop-color="rgba(120,120,120,0)" />
+                </linearGradient>
+              </defs>
+              <path class="liquid-strand liquid-strand-glow" d="M 12,86 C 68,122 126,34 196,74 C 264,112 318,32 408,70" stroke="url(#liquidGradFahriBack)" stroke-width="18" />
+            </svg>
+
+            <h1 class="hero-name-part hero-name-fahri">FAHRI</h1>
+
+            <svg class="liquid-coil-svg liquid-coil-front" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="liquidGradFahriFront" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="25%" stop-color="rgba(255,255,255,0.95)" />
+                  <stop offset="50%" stop-color="rgba(145,145,145,0.55)" />
+                  <stop offset="76%" stop-color="rgba(255,255,255,0.98)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+              </defs>
+              <path class="liquid-strand liquid-strand-core" d="M 10,64 C 74,26 132,120 206,78 C 276,38 336,118 410,74" stroke="url(#liquidGradFahriFront)" stroke-width="11" />
+            </svg>
+          </div>
 
           <!-- Unified Profile Photo Card overlapping between Fahri and Anda -->
           <div class="liquid-glass profile-card">
@@ -2175,43 +2475,66 @@
             </div>
           </div>
 
-          <div class="hero-name-part hero-name-anda">ANDA</div>
+          <div class="hero-name-wrap hero-name-wrap-anda">
+            <svg class="liquid-coil-svg liquid-coil-back" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="liquidGradAndaBack" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="32%" stop-color="rgba(195,195,195,0.65)" />
+                  <stop offset="66%" stop-color="rgba(255,255,255,0.9)" />
+                  <stop offset="100%" stop-color="rgba(120,120,120,0)" />
+                </linearGradient>
+              </defs>
+              <path class="liquid-strand liquid-strand-glow" d="M 408,62 C 348,26 286,118 212,78 C 142,38 84,118 12,80" stroke="url(#liquidGradAndaBack)" stroke-width="18" />
+            </svg>
+
+            <div class="hero-name-part hero-name-anda">ANDA</div>
+
+            <svg class="liquid-coil-svg liquid-coil-front" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="liquidGradAndaFront" x1="100%" y1="50%" x2="0%" y2="50%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+                  <stop offset="25%" stop-color="rgba(255,255,255,0.95)" />
+                  <stop offset="50%" stop-color="rgba(145,145,145,0.55)" />
+                  <stop offset="76%" stop-color="rgba(255,255,255,0.98)" />
+                  <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                </linearGradient>
+              </defs>
+              <path class="liquid-strand liquid-strand-core" d="M 410,88 C 344,124 278,30 206,72 C 136,112 76,32 10,74" stroke="url(#liquidGradAndaFront)" stroke-width="11" />
+            </svg>
+          </div>
         </div>
 
-        <!-- Intro Narrative Card -->
         <div class="liquid-glass hero-intro-box reveal">
-          <p>Halo, saya <strong>Fahri</strong>.</p>
-          <p>Saya adalah seseorang yang memiliki ketertarikan pada dunia teknologi, kreativitas digital, pengembangan ide, dan pengelolaan komunitas. Saya senang mengeksplorasi hal-hal baru, mempelajari sesuatu secara mandiri, serta mencoba mengubah ide menjadi sesuatu yang dapat digunakan dan memberikan manfaat.</p>
-          <p>Bagi saya, sebuah ide tidak seharusnya berhenti sebagai angan-angan. Saya percaya bahwa setiap gagasan memiliki peluang untuk dikembangkan melalui proses, eksperimen, evaluasi, dan konsistensi.</p>
-          <p>Saya menikmati proses membangun sesuatu dari awal, menghadapi berbagai tantangan, mencari solusi, dan terus memperbaiki hasil pekerjaan agar menjadi lebih baik.</p>
-          <p>Saya mungkin masih terus belajar dan berkembang, tetapi saya selalu berusaha untuk tidak berhenti mencoba.</p>
+          <p><strong>FAHRIANDA</strong> adalah seseorang yang memiliki ketertarikan besar pada kreativitas, pengembangan proyek digital, dan pemecahan masalah melalui pendekatan yang terstruktur maupun fleksibel.</p>
+          <p>Website ini dibuat sebagai ruang dokumentasi perjalanan, pemikiran, serta berbagai proyek yang sedang dan telah dikembangkan.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. About Me Section -->
+  <!-- 2. About Section -->
   <section id="about">
     <div class="container">
       <div class="reveal">
-        <div class="section-tag"><i class="fa-solid fa-user"></i> Overview</div>
+        <div class="section-tag"><i class="fa-solid fa-user"></i> Personal Profile</div>
         <h2 class="section-title">About Me</h2>
         <div class="liquid-glass about-card">
-          <p>Saya merupakan individu yang memiliki rasa ingin tahu tinggi dan senang mempelajari berbagai hal, khususnya yang berkaitan dengan teknologi dan pengembangan digital.</p>
-          <p>Saya memiliki ketertarikan dalam membangun proyek secara mandiri, mengelola komunitas, mengembangkan konsep kreatif, serta mencari solusi terhadap berbagai permasalahan yang muncul selama proses pengerjaan.</p>
-          <p>Dalam setiap proyek, saya tidak hanya memperhatikan hasil akhirnya, tetapi juga proses di baliknya. Saya senang memikirkan bagaimana sebuah sistem dapat bekerja dengan lebih baik, bagaimana sebuah desain dapat memiliki identitas yang kuat, dan bagaimana sebuah platform dapat memberikan pengalaman yang nyaman bagi penggunanya.</p>
-          <p>Saya terbiasa mengeksplorasi ide, melakukan penyesuaian, dan mengevaluasi hasil pekerjaan. Bagi saya, proses belajar tidak selalu harus dimulai dengan kemampuan yang sempurna. Keberanian untuk mencoba dan kemauan untuk memperbaiki diri merupakan bagian penting dari perkembangan seseorang.</p>
+          <p>Saya adalah individu yang suka mengeksplorasi berbagai ide baru dan mengubahnya menjadi sesuatu yang nyata. Bagi saya, proses belajar tidak hanya datang dari teori, tetapi juga dari mencoba, mengalami kendala, mengevaluasi, dan memperbaiki hasil yang telah dibuat.</p>
+          <p>Saya memiliki minat dalam berbagai bidang kreatif dan digital, mulai dari pengelolaan komunitas, pengembangan konsep proyek, eksperimen teknologi, hingga penyusunan sistem yang rapi dan mudah digunakan.</p>
+          <p>Saya menikmati proses merancang konsep, menyusun struktur sistem, memperhatikan detail visual, serta membangun pengalaman yang terasa nyaman dan bermakna.</p>
+          <p>Saya percaya bahwa setiap proyek yang dikerjakan bukan sekadar hasil akhir, tetapi juga bagian dari proses pembentukan pola pikir, kedisiplinan, serta kemampuan beradaptasi terhadap tantangan baru.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Skills Section -->
+  <!-- 3. Core Capabilities Section -->
   <section id="skills">
     <div class="container">
       <div class="reveal">
-        <div class="section-tag"><i class="fa-solid fa-bolt"></i> Capabilities</div>
-        <h2 class="section-title">Skill yang dimiliki Fahrianda</h2>
+        <div class="section-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Core Capabilities</div>
+        <h2 class="section-title">Kemampuan &amp; Keahlian</h2>
       </div>
 
       <div class="grid-cards">
@@ -2219,7 +2542,7 @@
           <div>
             <div class="skill-icon"><i class="fa-solid fa-lightbulb"></i></div>
             <h3>Creative Thinking</h3>
-            <p>Memiliki kemampuan dalam mengembangkan gagasan menjadi konsep yang lebih terstruktur. Saya senang mengeksplorasi berbagai kemungkinan dan mencari pendekatan kreatif dalam menyelesaikan suatu pekerjaan.</p>
+            <p>Mampu menghasilkan ide-ide segar, merancang konsep unik, dan melihat suatu permasalahan dari berbagai sudut pandang untuk menemukan pendekatan yang berbeda.</p>
           </div>
         </div>
 
@@ -2250,7 +2573,7 @@
         <div class="liquid-glass skill-card reveal">
           <div>
             <div class="skill-icon"><i class="fa-solid fa-layer-group"></i></div>
-            <h3>Visual & Communication Awareness</h3>
+            <h3>Visual &amp; Communication Awareness</h3>
             <p>Memperhatikan konsistensi identitas visual, pemilihan desain, penyusunan informasi, dan cara berkomunikasi agar pesan dapat tersampaikan dengan jelas dan profesional.</p>
           </div>
         </div>
@@ -2278,7 +2601,7 @@
         <div class="liquid-glass project-card reveal">
           <div>
             <h3>THE BROTHERHOOD</h3>
-            <div class="project-subtitle">Community Management & Digital Branding</div>
+            <div class="project-subtitle">Community Management &amp; Digital Branding</div>
             <p>THE BROTHERHOOD merupakan proyek pengelolaan komunitas digital berbasis Discord yang saya bangun dan kembangkan dengan memperhatikan identitas, struktur, serta pengalaman para anggotanya.</p>
             <p>Dalam proyek ini, saya terlibat dalam pengelolaan struktur server, penataan kategori dan channel, pengembangan identitas visual, penyusunan pengumuman, serta pengelolaan komunikasi komunitas.</p>
             <p>Saya juga memperhatikan bagaimana sebuah komunitas dapat memiliki suasana yang aktif, nyaman, terorganisasi, dan memiliki karakter tersendiri.</p>
@@ -2288,7 +2611,7 @@
         <div class="liquid-glass project-card reveal">
           <div>
             <h3>HOME CAM</h3>
-            <div class="project-subtitle">CCTV Monitoring & Discord Integration</div>
+            <div class="project-subtitle">CCTV Monitoring &amp; Discord Integration</div>
             <p>HOME CAM merupakan proyek pemantauan kamera yang dikembangkan untuk melakukan streaming CCTV secara berkelanjutan ke dalam voice channel Discord.</p>
             <p>Proyek ini menggabungkan perangkat kamera, konektivitas jaringan, transmisi video, serta integrasi audio untuk menghadirkan sistem pemantauan yang dapat diakses melalui komunitas Discord.</p>
             <p>Dalam pengembangannya, saya menghadapi berbagai tantangan teknis, termasuk kestabilan jaringan, latensi, kualitas transmisi video, kendala audio, keterbatasan perangkat, dan pengelolaan sistem yang berjalan dalam waktu lama.</p>
@@ -2385,7 +2708,7 @@
     <div class="container">
       <div class="reveal">
         <div class="section-tag"><i class="fa-solid fa-eye"></i> Aspiration</div>
-        <h2 class="section-title">Vision & Goals</h2>
+        <h2 class="section-title">Vision &amp; Goals</h2>
         <div class="liquid-glass about-card">
           <p>Saya ingin terus berkembang menjadi individu yang mampu menggabungkan kreativitas, kemampuan teknis, dan pemikiran strategis dalam menghasilkan sesuatu yang bermanfaat.</p>
           <p>Saya memiliki ketertarikan untuk terus mengeksplorasi dunia teknologi, mengembangkan proyek digital, membangun sistem yang lebih baik, dan menciptakan pengalaman yang memberikan nilai bagi orang lain.</p>
@@ -2447,41 +2770,102 @@
 
     // Theme Switcher (Pure Black <-> Pure White)
     const themeToggle = document.getElementById('themeToggle');
+    const themeOptionLabel = document.getElementById('themeOptionLabel');
+    function syncThemeOptionLabel() {
+      if (!themeOptionLabel) return;
+      themeOptionLabel.textContent = document.body.classList.contains('light-theme')
+        ? 'Mode Gelap (Hitam)'
+        : 'Mode Terang (Putih)';
+    }
     if (themeToggle) {
-      themeToggle.addEventListener('click', () => {
+      themeToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
         playSubtleTone(480);
         document.body.classList.toggle('light-theme');
+        syncThemeOptionLabel();
+        setTimeout(() => {
+          applySectionBackgroundIcons(currentActiveSection || 'hero', true);
+        }, 40);
       });
     }
+    syncThemeOptionLabel();
 
     // Reader Mode Switcher
     const readerToggle = document.getElementById('readerToggle');
+    const moreExitBtn = document.getElementById('moreExitBtn');
+    function toggleReaderMode() {
+      playSubtleTone(440);
+      document.body.classList.toggle('reader-mode');
+      updateCenterFocusBlur();
+    }
     if (readerToggle) {
-      readerToggle.addEventListener('click', () => {
-        playSubtleTone(440);
-        document.body.classList.toggle('reader-mode');
-        updateCenterFocusBlur();
+      readerToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleReaderMode();
+      });
+    }
+    if (moreExitBtn) {
+      moreExitBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleReaderMode();
       });
     }
 
     // Dynamic Center-Screen Blur & Edge-Fade Controller
     const edgeBlurTop = document.getElementById('edgeBlurTop');
     const edgeBlurBottom = document.getElementById('edgeBlurBottom');
+    const heroDepthStage = document.querySelector('.hero-depth-stage');
     let focusRafId = null;
     let lastScrollUpdate = 0;
+
+    function updateHeroTopSpotlight(scrollTop, vh) {
+      if (document.body.classList.contains('reader-mode') || !heroDepthStage) {
+        document.body.classList.remove('hero-top-spotlight');
+        return;
+      }
+
+      const isAtTop = scrollTop <= 36;
+      if (isAtTop) {
+        if (!document.body.classList.contains('hero-top-spotlight')) {
+          document.body.classList.add('hero-top-spotlight');
+        }
+        // Hitung jarak dinamis agar titik tengah blok FAHRI + foto + ANDA tepat di tengah layar
+        const stageHeight = heroDepthStage.offsetHeight || 340;
+        const headerOffset = window.innerWidth <= 640 ? 44 : 56;
+        const naturalCenterY = headerOffset + stageHeight * 0.5;
+        const targetCenterY = vh * 0.46;
+        const dynamicOffset = Math.max(0, Math.min(vh * 0.28, targetCenterY - naturalCenterY));
+        heroDepthStage.style.setProperty('--hero-center-offset', `${dynamicOffset.toFixed(1)}px`);
+      } else if (document.body.classList.contains('hero-top-spotlight')) {
+        document.body.classList.remove('hero-top-spotlight');
+      }
+    }
 
     function updateCenterFocusBlur() {
       focusRafId = null;
       lastScrollUpdate = performance.now();
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const vh = window.innerHeight || 800;
+
+      updateHeroTopSpotlight(scrollTop, vh);
+
       if (document.body.classList.contains('reader-mode')) return;
 
       const isMobile = window.innerWidth <= 640;
-      const vh = window.innerHeight || 800;
+      const isTopSpotlight = document.body.classList.contains('hero-top-spotlight');
       const centerY = vh * 0.5;
       const maxDist = vh * 0.56;
       const items = document.querySelectorAll('.reveal');
 
       items.forEach((el) => {
+        if (isTopSpotlight && el.classList.contains('hero-depth-stage')) {
+          el.style.setProperty('--ui-blur', '0px');
+          el.style.setProperty('--ui-opacity', '1');
+          el.style.setProperty('--ui-scale', '1');
+          el.style.setProperty('--ui-translate-y', '0px');
+          return;
+        }
+
         const rect = el.getBoundingClientRect();
         if (rect.bottom < -120 || rect.top > vh + 120) {
           el.style.setProperty('--ui-blur', '0px');
@@ -2510,7 +2894,6 @@
         el.style.setProperty('--ui-translate-y', `${translateYVal}px`);
       });
 
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - vh);
       const scrollProgress = Math.min(1, Math.max(0, scrollTop / docHeight));
 
@@ -2858,7 +3241,8 @@
       navGlass.addEventListener('mousemove', (e) => {
         if (window.innerWidth <= 640) return;
         const ddWrap = document.getElementById('navSkillDropdown');
-        if (ddWrap && ddWrap.classList.contains('open')) {
+        const moreWrap = document.getElementById('navMoreDropdown');
+        if ((ddWrap && ddWrap.classList.contains('open')) || (moreWrap && moreWrap.classList.contains('open'))) {
           navGlass.style.transform = '';
           return;
         }
@@ -2892,10 +3276,24 @@
       const dropdownOptions = Array.from(document.querySelectorAll('.nav-skill-option'));
       const skillCards = Array.from(document.querySelectorAll('#skills .skill-card'));
       const skillsSection = document.getElementById('skills');
+
+      // More Dropdown Controller (Tema & Mode Baca)
+      const moreWrap = document.getElementById('navMoreDropdown');
+      const moreTrigger = document.getElementById('moreToggle');
+      const moreMenu = document.getElementById('navMoreMenu');
+
       let highlightTimeout = null;
       let hoverCloseTimer = null;
+      let moreHoverCloseTimer = null;
       let selectedSkillCard = null;
       let selectedSkillGraceTimer = null;
+
+      function syncBlurBackdropState() {
+        const anyOpen =
+          Boolean(dropdownWrap && dropdownWrap.classList.contains('open')) ||
+          Boolean(moreWrap && moreWrap.classList.contains('open'));
+        document.body.classList.toggle('dropdown-blur-active', anyOpen);
+      }
 
       function resetSkillDropdownToDefault() {
         clearTimeout(selectedSkillGraceTimer);
@@ -2945,8 +3343,27 @@
         if (!dropdownWrap || !dropdownTrigger) return;
         clearTimeout(hoverCloseTimer);
         dropdownWrap.classList.toggle('open', open);
-        document.body.classList.toggle('dropdown-blur-active', open);
         dropdownTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && moreWrap) {
+          moreWrap.classList.remove('open');
+          moreTrigger?.setAttribute('aria-expanded', 'false');
+        }
+        syncBlurBackdropState();
+        if (open) {
+          navGlass.style.transform = '';
+        }
+      }
+
+      function setMoreDropdownOpen(open) {
+        if (!moreWrap || !moreTrigger) return;
+        clearTimeout(moreHoverCloseTimer);
+        moreWrap.classList.toggle('open', open);
+        moreTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && dropdownWrap) {
+          dropdownWrap.classList.remove('open');
+          dropdownTrigger?.setAttribute('aria-expanded', 'false');
+        }
+        syncBlurBackdropState();
         if (open) {
           navGlass.style.transform = '';
         }
@@ -2957,6 +3374,14 @@
         clearTimeout(hoverCloseTimer);
         hoverCloseTimer = setTimeout(() => {
           setDropdownOpen(false);
+        }, 160);
+      }
+
+      function scheduleMoreHoverClose() {
+        if (window.innerWidth <= 640) return;
+        clearTimeout(moreHoverCloseTimer);
+        moreHoverCloseTimer = setTimeout(() => {
+          setMoreDropdownOpen(false);
         }, 160);
       }
 
@@ -2983,6 +3408,29 @@
         });
       }
 
+      if (moreWrap) {
+        moreWrap.addEventListener('mouseenter', () => {
+          if (window.innerWidth <= 640) return;
+          clearTimeout(moreHoverCloseTimer);
+          activeItem = moreTrigger;
+          moveSliderTo(moreTrigger, true);
+          setMoreDropdownOpen(true);
+        });
+
+        moreWrap.addEventListener('mouseleave', () => {
+          scheduleMoreHoverClose();
+        });
+      }
+
+      if (moreMenu) {
+        moreMenu.addEventListener('mouseenter', () => {
+          clearTimeout(moreHoverCloseTimer);
+        });
+        moreMenu.addEventListener('mouseleave', () => {
+          scheduleMoreHoverClose();
+        });
+      }
+
       if (dropdownTrigger) {
         dropdownTrigger.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2991,6 +3439,23 @@
           moveSliderTo(dropdownTrigger, true);
           const isOpen = dropdownWrap.classList.contains('open');
           setDropdownOpen(!isOpen);
+        });
+      }
+
+      if (moreTrigger) {
+        moreTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSubtleTone(520);
+          activeItem = moreTrigger;
+          moveSliderTo(moreTrigger, true);
+          const isOpen = moreWrap.classList.contains('open');
+          setMoreDropdownOpen(!isOpen);
+        });
+      }
+
+      if (readerToggle) {
+        readerToggle.addEventListener('click', () => {
+          setMoreDropdownOpen(false);
         });
       }
 
@@ -3033,11 +3498,15 @@
         if (dropdownWrap && !dropdownWrap.contains(e.target)) {
           setDropdownOpen(false);
         }
+        if (moreWrap && !moreWrap.contains(e.target)) {
+          setMoreDropdownOpen(false);
+        }
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           setDropdownOpen(false);
+          setMoreDropdownOpen(false);
         }
       });
     })();
